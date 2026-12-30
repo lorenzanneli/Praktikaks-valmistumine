@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tartu Ülikooli majandusteaduskonna praktikaettevalmistuse veebijuhend.">
   <title>Praktikaks valmistumine | Praktika majanduses ja projektipraktika</title>
-  <link rel="stylesheet" href="./style.css?v=20261230c">
-  <script defer src="./app.js?v=20261230c"></script>
+  <link rel="stylesheet" href="./style.css?v=20261230d">
+  <script defer src="./guide.js?v=20261230d"></script>
+  <script defer src="./search.js?v=20261230d"></script>
+  <script defer src="./sections.js?v=20261230d"></script>
+  <script defer src="./app.js?v=20261230d"></script>
 </head>
 <body>
   <header class="topbar"><div class="topbar-inner"><a class="brand" href="#algus" aria-label="Praktikaks valmistumine avaleht"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 10 16 4l11 6-11 6L5 10Z" fill="currentColor"/><path d="M9 14v8l7 5 7-5v-8M27 10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Praktikaks valmistumine</strong><small>Majandusteaduskond</small></span></a><a class="top-link" href="https://praktika.ut.ee/" target="_blank" rel="noopener">Praktikaveeb <span aria-hidden="true">↗</span></a></div></header>
@@ -18,8 +21,44 @@
     <button type="button" data-subject="project" aria-pressed="false" aria-controls="project-home"><strong>Projektipraktika</strong><small>SVMJ.02.014</small></button>
   </div>
 </div>
-<h1>Valmistu praktikaks<br>teadlikult.</h1><p id="course-lead">Leia praktikavõimalus, saa selgust aine korralduses ja tee järgmine samm oma erialase arengu suunas.</p><form class="search" id="search-form" role="search"><label class="sr-only" for="search-input">Otsi praktikajuhendist</label><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2"/><path d="m16.2 16.2 4.3 4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Nt millal registreeruda?" autocomplete="off"><button type="submit">Otsi vastust</button></form><p class="search-note">Otsing kasutab praktikajuhendi valmis vastuseid, mitte generatiivset AI-d.</p></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 320 282" fill="none"><circle cx="185" cy="143" r="121" fill="#eff5ff"/><circle cx="185" cy="143" r="92" stroke="#d7e5fb" stroke-width="1.5" stroke-dasharray="5 8"/><rect x="55" y="60" width="162" height="202" rx="17" transform="rotate(-10 55 60)" fill="#cadcf7"/><g transform="rotate(7 168 132)"><rect x="105" y="25" width="146" height="224" rx="17" fill="white" stroke="#b4caf0" stroke-width="2"/><rect x="147" y="15" width="62" height="24" rx="8" fill="#18468e"/><path d="M128 63h100M128 78h73" stroke="#b2c5e1" stroke-width="6" stroke-linecap="round"/><rect x="127" y="107" width="25" height="25" rx="7" fill="#e6f0ff"/><path d="m133 119 5 5 9-11" stroke="#1757a6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M165 115h62M165 126h45" stroke="#d1dbeb" stroke-width="5" stroke-linecap="round"/><rect x="127" y="155" width="25" height="25" rx="7" fill="#e6f0ff"/><path d="m133 167 5 5 9-11" stroke="#1757a6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M165 163h62M165 174h45" stroke="#d1dbeb" stroke-width="5" stroke-linecap="round"/><rect x="127" y="203" width="25" height="25" rx="7" stroke="#c5d5ef" stroke-width="2"/><path d="M165 211h62M165 222h45" stroke="#d1dbeb" stroke-width="5" stroke-linecap="round"/></g><circle cx="264" cy="218" r="31" fill="#164c95"/><path d="m251 218 9 9 17-19" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></section>
-    <section class="results" id="search-results" hidden aria-live="polite"><div class="section-heading"><h2 id="result-title">Otsingu tulemused</h2><button class="text-button" id="clear-search" type="button">Tühjenda otsing</button></div><div id="result-list"></div></section>
+<h1>Valmistu praktikaks<br>teadlikult.</h1><p id="course-lead">Vali praktikavorm, juhendaja või mõlemad. Võid ka kohe küsimuse esitada.</p><form class="search" id="search-form" role="search"><label class="sr-only" for="search-input">Otsi praktikajuhendist</label><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2"/><path d="m16.2 16.2 4.3 4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Nt millal registreeruda?" autocomplete="off"><button type="submit">Otsi vastust</button></form>
+          <div class="filters" id="guide-filters">
+              <label for="practice" class="selector">
+                <span class="field-name">Praktikavorm</span>
+                <span class="choice">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12q9 4 18 0M12 13v3"/></svg>
+                <select id="practice" aria-controls="selection-info search-results">
+                  <option value="">Kõik praktikavormid</option>
+                  <option value="company">Ettevõte või organisatsioon</option>
+                  <option value="enterprise">Ettevõtluspraktika</option>
+                  <option value="research">Praktika uurimisrühmas</option>
+                  <option value="abroad">Praktika välismaal</option>
+                  <option value="micro">Mikropraktika</option>
+                </select>
+                </span>
+              </label>
+              <label for="role" class="selector">
+                <span class="field-name">Juhendaja</span>
+                <span class="choice">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4.5 21v-2a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v2Z"/></svg>
+                <select id="role" aria-controls="selection-info search-results">
+                  <option value="">Vali juhendaja</option>
+                  <option value="uni">Ülikoolipoolne juhendaja</option>
+                  <option value="host">Praktikakohapoolne juhendaja</option>
+                  <option value="both">Mõlemad juhendajad</option>
+                </select>
+                </span>
+              </label>
+            </div>
+          <p class="search-note">Otsing kasutab praktikajuhendi valmis vastuseid, mitte generatiivset AI-d.</p></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 320 282" fill="none"><circle cx="185" cy="143" r="121" fill="#eff5ff"/><circle cx="185" cy="143" r="92" stroke="#d7e5fb" stroke-width="1.5" stroke-dasharray="5 8"/><rect x="55" y="60" width="162" height="202" rx="17" transform="rotate(-10 55 60)" fill="#cadcf7"/><g transform="rotate(7 168 132)"><rect x="105" y="25" width="146" height="224" rx="17" fill="white" stroke="#b4caf0" stroke-width="2"/><rect x="147" y="15" width="62" height="24" rx="8" fill="#18468e"/><path d="M128 63h100M128 78h73" stroke="#b2c5e1" stroke-width="6" stroke-linecap="round"/><rect x="127" y="107" width="25" height="25" rx="7" fill="#e6f0ff"/><path d="m133 119 5 5 9-11" stroke="#1757a6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M165 115h62M165 126h45" stroke="#d1dbeb" stroke-width="5" stroke-linecap="round"/><rect x="127" y="155" width="25" height="25" rx="7" fill="#e6f0ff"/><path d="m133 167 5 5 9-11" stroke="#1757a6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M165 163h62M165 174h45" stroke="#d1dbeb" stroke-width="5" stroke-linecap="round"/><rect x="127" y="203" width="25" height="25" rx="7" stroke="#c5d5ef" stroke-width="2"/><path d="M165 211h62M165 222h45" stroke="#d1dbeb" stroke-width="5" stroke-linecap="round"/></g><circle cx="264" cy="218" r="31" fill="#164c95"/><path d="m251 218 9 9 17-19" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></section>
+    <section id="selection-info" aria-labelledby="selection-title" hidden>
+      <div class="selection-heading">
+        <h2 tabindex="-1" id="selection-title"></h2>
+        <button class="text-button" type="button" id="clear-filters">Tühista valikud</button>
+      </div>
+      <div id="selection-body" aria-live="polite"></div>
+    </section>
+    <section class="results" id="search-results" hidden aria-live="polite"><div class="section-heading"><h2 id="result-title" tabindex="-1">Otsingu tulemused</h2><button class="text-button" id="clear-search" type="button">Tühjenda otsing</button></div><div id="result-list"></div></section>
     <section id="project-home" hidden aria-labelledby="project-title">
   <div class="course-start" id="project-enrol">
     <div>

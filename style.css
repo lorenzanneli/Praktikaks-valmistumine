@@ -18,7 +18,7 @@
 .subject-buttons button[aria-pressed=true]{background:#154680;color:white;border-color:#154680}
 .subject-buttons button[aria-pressed=false]:hover{border-color:#154680;box-shadow:0 0 0 1px #154680}
 .subject-buttons button:focus-visible,.course-jump:focus-visible{outline:3px solid #347ac5;outline-offset:3px}
-body[data-course=project] .filters,body[data-course=project] #normal-content,#search-results:not([hidden]) ~ #project-home,#project-home[hidden]{display:none!important}
+body[data-course=project] #normal-content,#search-results:not([hidden]) ~ #project-home,#project-home[hidden]{display:none!important}
 .course-jump{display:inline-block;margin:12px 0 0;padding:0;border:0;background:transparent;font:inherit;color:#134e93;text-decoration:underline;text-underline-offset:3px;font-weight:650;text-align:left;cursor:pointer}
 #project-home{margin-top:32px}
 #project-home [id]{scroll-margin-top:90px}
@@ -39,3 +39,58 @@ body[data-course=project] .filters,body[data-course=project] #normal-content,#se
 @media(max-width:850px){.project-actions{grid-template-columns:1fr}.course-start{gap:16px}.subject-choice{max-width:100%}}
 @media(max-width:650px){.course-start{grid-template-columns:1fr}.enrol-info{padding:16px 0 0;border-left:none;border-top:1px solid #b5cbe6}.subject-buttons button{padding:10px}.subject-buttons strong{font-size:.91rem}}
 @media(max-width:405px){.subject-buttons{grid-template-columns:1fr}.subject-buttons button{flex-direction:row;align-items:center;justify-content:space-between;gap:6px}.subject-buttons small{font-size:.74rem}}
+
+.filters{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;margin-top:15px}
+.choice{position:relative;display:flex;min-width:0;align-items:center}
+.choice>svg{position:absolute;left:15px;width:19px;height:19px;color:#245999;pointer-events:none}
+.choice select{background:#ffffffcf;color:#193e6b;appearance:none;-webkit-appearance:none;border:1px solid #bed3ec;border-radius:9px;width:100%;min-width:0;cursor:pointer;font-size:.95rem;font-weight:500;line-height:1.25;padding:13px 35px 13px 44px;text-overflow:ellipsis}
+.choice select:hover{border-color:#689ed9}
+.choice:has(option:not(:first-child):checked) select{border-color:#467dbd;background:#fff}
+.choice:after{content:"";position:absolute;right:19px;top:calc(50% - 6px);width:7px;height:7px;border:solid #2f537d;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);pointer-events:none}
+.quick-item .symbol,.owner .symbol{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:11px;background:#edf5ff;color:#185ab4}
+.quick-item svg{width:24px;height:24px}
+#search-results{scroll-margin:10px}
+#result-title:focus{outline:none}
+#clear-search,.pick-item,.text-button{flex:none}
+.context{margin:-10px 0 15px;font-size:.94rem;color:var(--blue);font-weight:550}
+.response{display:flex;flex-direction:column;align-items:stretch;min-width:0;border:1px solid #cadced;border-radius:14px;padding:clamp(18px,2vw,28px);position:relative;overflow-wrap:anywhere;box-shadow:0 4px 16px #2c548509}
+.response-body{max-width:84ch;color:#294568;font-size:1.05rem}
+.response h3{line-height:1.35;font-size:1.22rem;letter-spacing:-.01em;margin:0 0 14px}
+.owner{display:flex;align-items:center;gap:12px;color:var(--blue);font-weight:650;font-size:1.14rem;margin-bottom:15px}
+.owner h3{margin:0;font-size:1.14rem}
+.owner:has(.host){color:#056667}
+.owner .host{color:#046d71;background:#e6f5f4}
+.source-label{display:flex;align-items:center;gap:8px;margin:18px 0 0;padding-top:12px;border-top:1px solid #d9e4f2;color:#526885;font-size:.9rem;line-height:1.45}
+.source-label .symbol{flex-shrink:0}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.exception{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;color:var(--muted);margin:14px 0}
+.exception .text-button{padding:9px 0;white-space:normal;flex-shrink:1}
+.pick{display:flex;flex-wrap:wrap;gap:10px}
+.pick-item{max-width:100%;color:var(--blue);background:#eff6ff;border:1px solid #cbdef6;border-radius:9px;padding:13px;line-height:1.4;margin-top:10px;font-weight:600}
+.pick-item:hover{background:#dcecff}
+.no-result{background:#f7fbff}
+.symbol,.symbol svg{display:block;width:22px;height:22px}
+.symbol svg,#guide-filters svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#guide-filters .choice select{box-sizing:border-box}
+/* Vormi ja juhendaja valik toimib ka küsimuseta. */
+#guide-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,274px),1fr));align-items:end;gap:12px;margin:16px 0 0;scroll-margin-top:94px}
+#guide-filters .selector{display:grid;gap:6px;min-width:0}
+#guide-filters .field-name{font-size:.92rem;font-weight:650;color:#234877}
+#guide-filters .choice select{font-family:inherit;font-size:1rem;padding:13px 28px 13px 38px;line-height:1.35;min-height:48px}
+#guide-filters .choice svg{left:12px}
+#guide-filters .choice:after{right:13px}
+#guide-filters .choice:has(option:not(:first-child):checked) select{background:#fff;border-color:#2760a6;color:#123e7a}
+#guide-filters select:focus-visible{outline:3px solid #3884dd;outline-offset:3px}
+#selection-info{margin-top:30px;scroll-margin-top:90px}
+.selection-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#selection-title{color:#14376e;line-height:1.25}
+#selection-title:focus{outline:none}
+#selection-body .scope-intro{max-width:85ch;line-height:1.65;font-size:1.05rem;color:#263f63;margin-bottom:20px;overflow-wrap:anywhere}
+#selection-info:not([hidden])+#search-results{margin-top:12px}
+#selection-info:not([hidden])+#search-results #result-title{font-size:1.18rem}
+#selection-body .answer a,#search-results .answer a{color:#154f99;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#clear-filters{padding:7px 0;text-decoration:underline;text-underline-offset:3px}
+#selection-body .response{background:#fcfdff}
+@media (max-width:720px){.comparison{grid-template-columns:1fr}#selection-info{margin-top:21px}.selection-heading{gap:4px}#search-results .section-heading{align-items:flex-start;flex-wrap:wrap;gap:5px}}
+@media(max-width:480px){#guide-filters .choice select{padding-left:12px}#guide-filters .choice svg{display:none}}
+@media(max-width:370px){.topbar-inner{flex-wrap:wrap;gap:8px}.hero h1{font-size:clamp(1.75rem,9vw,2.4rem)}.hero{padding:20px 14px}.top-link{white-space:nowrap}.subject-buttons button{flex-wrap:wrap}}
