@@ -7,3 +7,35 @@
 .answer .task-list li{padding-left:.2em;margin:.4em 0}
 .answer .task-list li::marker{font-weight:700;color:#205a9d}
 .planner-actions{flex-wrap:wrap}
+
+/* Mõlemad ained on leitavad sama lingi kaudu. */
+.subject-choice{margin:0 0 20px;max-width:530px;scroll-margin-top:90px}
+#subject-label{display:block;color:#264e80;font-size:.92rem;font-weight:650;margin-bottom:8px;line-height:1.35}
+.subject-buttons{display:grid;grid-template-columns:1.08fr 1fr;gap:8px}
+.subject-buttons button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;border-radius:10px;padding:11px 15px;border:1px solid #a6bfdc;background:white;color:#174e94;text-align:left;line-height:1.25;font:inherit;cursor:pointer}
+.subject-buttons strong{font-size:1rem;font-weight:700;line-height:1.25}
+.subject-buttons small{font-size:.84rem;letter-spacing:.03em;line-height:1.32}
+.subject-buttons button[aria-pressed=true]{background:#154680;color:white;border-color:#154680}
+.subject-buttons button[aria-pressed=false]:hover{border-color:#154680;box-shadow:0 0 0 1px #154680}
+.subject-buttons button:focus-visible,.course-jump:focus-visible{outline:3px solid #347ac5;outline-offset:3px}
+body[data-course=project] .filters,body[data-course=project] #normal-content,#search-results:not([hidden]) ~ #project-home,#project-home[hidden]{display:none!important}
+.course-jump{display:inline-block;margin:12px 0 0;padding:0;border:0;background:transparent;font:inherit;color:#134e93;text-decoration:underline;text-underline-offset:3px;font-weight:650;text-align:left;cursor:pointer}
+#project-home{margin-top:32px}
+#project-home [id]{scroll-margin-top:90px}
+.course-start{display:grid;gap:28px;grid-template-columns:1fr 1fr;background:#f1f6fc;border:1px solid #d6e5f4;border-radius:16px;padding:clamp(20px,3vw,34px);align-items:center}
+#project-home .eyebrow{display:block;font-size:.85rem;letter-spacing:.05em;font-weight:700;color:#255a96;margin-bottom:6px}
+#project-home h2,#project-home h3{margin:0;color:#163862;line-height:1.25}
+#project-home h2{font-size:clamp(1.35rem,2.1vw,1.8rem)}
+#project-home h3{font-size:1.11rem}
+.course-start p,.project-actions p{margin:9px 0 0;line-height:1.6;color:#304e71}
+.enrol-info{border-left:2px solid #9dbbe1;padding:5px 0 5px 28px}
+#project-home .section{margin-top:32px}
+#project-home .section-heading{margin-bottom:16px}
+.project-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.project-actions article{background:#fff;border:1px solid #ceddeb;border-radius:14px;padding:20px}
+#project-home p a{color:#144e96;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:851px){#types-grid{grid-template-columns:repeat(6,minmax(0,1fr))}#types-grid>*{grid-column:span 2}#types-grid>*:nth-child(n+4){grid-column:span 3}}
+@media(min-width:621px) and (max-width:850px){#types-grid>*:last-child{grid-column:1/-1}}
+@media(max-width:850px){.project-actions{grid-template-columns:1fr}.course-start{gap:16px}.subject-choice{max-width:100%}}
+@media(max-width:650px){.course-start{grid-template-columns:1fr}.enrol-info{padding:16px 0 0;border-left:none;border-top:1px solid #b5cbe6}.subject-buttons button{padding:10px}.subject-buttons strong{font-size:.91rem}}
+@media(max-width:405px){.subject-buttons{grid-template-columns:1fr}.subject-buttons button{flex-direction:row;align-items:center;justify-content:space-between;gap:6px}.subject-buttons small{font-size:.74rem}}
