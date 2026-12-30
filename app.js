@@ -8,26 +8,30 @@ const coordinator='<a href="mailto:anneli.lorenz@ut.ee">Anneli Lorenz – anneli
 const projectName = 'Projektipraktika (SVMJ.02.014)';
 const projectContact = '<a href="mailto:anneli.lorenz@ut.ee">anneli.lorenz@ut.ee</a>';
 const projectStart = 'Projektipraktika algab tavaliselt teistest ainetest hiljem, <strong>veebruari keskpaigas</strong>.';
-const projectEnrol = `Registreerumine toimub aine õppejõu Anneli Lorenzi kaudu. Kirjuta talle aadressil ${projectContact}.`;
-const projectAdmission = `<p><strong>„Projektipraktika“ (SVMJ.02.014)</strong> on eraldi õppeaine. ${projectStart}</p><p>${projectEnrol}</p>`;
-const projectIdeaDates = 'Projektiidee saad esitada augusti või jaanuari lõpus. Need tähtajad kehtivad ainult idee esitamisele.';
+const projectChoice = 'Liitu '+a(links.projects,'Praktikaveebis')+' sobiva projektiga.';
+const projectEnrol = 'Õppeainele ei saa ise registreeruda. Sind registreerib vastutav õppejõud';
+const projectAdmission = '<p><strong>„Projektipraktika“ (SVMJ.02.014)</strong> on eraldi õppeaine. '+projectStart+'</p><p>'+projectEnrol+' Anneli Lorenz ('+projectContact+').</p>';
 const projectAccess = 'Pääsed Moodle’i kursusele siis, kui oled ainele registreeritud ja Anneli Lorenz on sidunud kursuse ainekavaga. Kursusega on kõige parem tutvuda <strong>semestri alguses</strong>.';
-const projectInfo = '<p>Ülesanded tuleb esitada praktika ajal.</p><p class="notice">'+projectAccess+'</p>';
-const projectStudy = `<p>Liitu valitud projektiga või esita Praktikaveebis oma projektiidee. Ideid pakuvad üliõpilased, õppejõud ja organisatsioonid. Eriti oodatud on tudengite ideed, mida saab ellu viia meeskonna ja juhendajaga. Meeskonnas võivad olla eri erialade ja õppetasemete üliõpilased. Projekt kestab enamasti ühe semestri.</p><p>Lahendad koos meeskonnaga praktilise probleemi ja analüüsid, kuidas kasutasid oma ${a(links.skills,'tulevikuoskusi')}. Töö aega ja kohta saad paindlikult planeerida. Sind toetab juhendaja.</p><p>${a(links.projects,'Esita projektiidee või liitu projektiga')}.</p>`;
-const projectGoals = '<p>Kohtu koos tiimiga projekti esitajaga. Leppige kokku projekti eesmärk ja ülesanded. Iga tiimiliige sõnastab ka isikliku eesmärgi ja oma ülesanded.</p>';
+const projectStudy = '<p>Lahendad koos meeskonnaga praktilise probleemi. Tiimi võivad kuuluda eri erialade ja õppetasemete üliõpilased. Projekt kestab enamasti ühe semestri.</p>';
+// Sama lühike tegevuste järjestus on nii tegevusplaanis kui ka otsinguvastustes.
+const projectBeginning = 'Esmalt toimub avaseminar. Seejärel kohtub tiim projekti esitajaga, et projekt läbi arutada ning eesmärk ja ülesanded kokku leppida. Tiim koostab ja esitab projektiplaani.';
+const projectPersonal = 'Hinda oma tulevikuoskusi, sea isiklik eesmärk ja sõnasta oma ülesanded.';
+const projectLater = projectPersonal+' Vaheseminarile järgnevad projekti lõppraport, individuaalne eneseanalüüs ja lõpuseminar.';
+const projectGuidance = 'Ülesannete täpsed kirjeldused ja juhised on Moodle’is.';
+const projectGoals = '<p>Eesmärgid lepitakse kokku pärast projekti algust. '+projectBeginning+'</p><p>'+projectPersonal+'</p>';
+const projectSequence = '<p><strong>Pärast projekti algust</strong></p><p>'+projectBeginning+'</p><p>'+projectLater+'</p><p>'+projectGuidance+'</p>';
 const projectDetails = [
  {id:'project-load',title:'Kui suur on projektipraktika maht?',body:'<p>Projektipraktika maht on 6 EAP ehk 156 tundi. Planeeri 140 tundi projektitööks ja 16 tundi iseseisvaks tööks.</p>'},
  {id:'project-registration',title:'Kuidas projektipraktikale registreeruda ja millal aine algab?',body:projectAdmission},
  {id:'project-date',title:'Projektipraktika algus ja registreerumine',body:projectAdmission+'<p>Täpse kuupäeva või registreerumistähtaja saad üle küsida õppejõult.</p>'},
  {id:'project-access',title:'Millal pääsen projektipraktika Moodle’i kursusele?',body:'<p>'+projectAccess+'</p>'},
- {id:'project-idea',title:'Millal ja kuhu esitada projektiidee?',body:`<p>${projectIdeaDates} ${a(links.projects,'Esita projektiidee Praktikaveebis')}.</p><p>${projectEnrol}</p>`},
- {id:'project-join',title:'Kuidas projektiga liituda?',body:`<p>Vali projekt ${a(links.projects,'Praktikaveebis')} või esita oma idee. Projektiga liitumine ja õppeainele registreerumine on kaks eraldi sammu.</p>${projectAdmission}`},
+ {id:'project-join',title:'Kuidas projektiga liituda?',body:'<p>'+projectChoice+'</p>'+projectAdmission},
  {id:'course-difference',title:'Kuidas erineb kahe õppeaine registreerumine?',body:`${projectAdmission}<p>Ainele <strong>„Praktika majanduses“ (MJRI.02.074)</strong> registreerud ise ${ois}is enne semestri algust.</p>`},
  {id:'project-seminars',title:'Millistel seminaridel projektipraktikas osalen?',body:'<p>Projektipraktikas osaled avaseminaril, vaheseminaril ja lõpuseminaril. Seminaride täpseid kuupäevi küsi õppejõult Anneli Lorenzilt ('+projectContact+').</p>'}
 ].map(item=>({...item,cat:'Õppeaine · '+projectName,keywords:''}));
 
 function namesProject(s){
-  return /projekti? ?prakti|futulab|\bsvmj ?02 ?014\b|\bprojektiaine|\bprojekti? ?idee|\bprojektiga liit|\bliitu\w* .*projektiga|\bprojektile\b|\bprojekti (?:algu|regist)|\bregist\w* .*projekti\b/.test(s);
+  return /projekti? ?prakti|futulab|\bsvmj ?02 ?014\b|\bprojektiaine|\bprojektiplaan|\bprojekti (?:vali|leid|otsi)|\b(?:valin?|valida|leia|leida|leian) (?:sobiva? )?projekti?\b|\bprojekti (?:loppraport|tegevusplaan|esitaja)|\bprojekti? ?idee|\bprojektiga liit|\bliitu\w* .*projektiga|\bprojektile\b|\bprojekti (?:algu|regist)|\bregist\w* .*projekti\b/.test(s);
 }
 function namesEconomics(s){
   return /praktika majanduses|\bmjri ?02 ?074\b/.test(s);
@@ -36,10 +40,18 @@ function courseTopic(s,project){
   if(namesProject(s)&&namesEconomics(s))return 'course-difference';
   if(!project)return '';
   const registration=/regist|\brega|\bregi[nsb]\b|kirja (?:pan|saa)|pan\w* .*kirja|\bois\w*\b|ain(?:esse|ele) lisa|enda lisam|lisab .*ain|kuidas .*ainele saa|vastuvott/.test(s);
-  const idea=/projekti? ?idee|\bidee\w* (?:esita|pakk|saat)|(?:esita|paku)\w* (?:oma )?(?:idee|projekti\b)/.test(s);
-  const join=/projektiga liit|liitu\w* .*projektiga|projektile|projekti (?:leid|vali|otsi)|osaleda projekti/.test(s);
+  const idea=/projekti? ?idee|\bidee\w* (?:esita|pakk|saat)|(?:esita|paku)\w* (?:oma )?idee/.test(s);
+  const join=/projektiga liit|liitu\w* .*projektiga|projektile|projekti (?:leid|vali|otsi)|(?:vali|leia|leida|valida|valin|leian) (?:sobiva? )?projekti?\b|osaleda projekti/.test(s);
   if(/moodle/.test(s)&&taskTopic(s,'project')==='moodle-access')return 'project-access';
-  if(idea&&!registration)return 'project-idea';
+  if(idea&&!registration)return 'project-join';
+  if(!registration&&!/kuupaev|mis ajaks|tahtae|tahtaj|kellele|kuhu|kinnit|juhendaj|tagasiside|leping|tagantjar/.test(s)){
+    if(/tegevusplaan|tegevuste jarjekord|(?:millises|mis) jarjekorras|(?:projekti|projektipraktika) (?:etap|samm)|loppraport|parast (?:projekti|projektipraktika) algust|parast (?:ava|vahe)seminari/.test(s)
+       || /^(?:kuidas (?:toimub|kaib) (?:projektipraktika|aine)|kuidas projektipraktika (?:toimub|kaib))$/.test(s)
+       || /(?:millal|mis ajal).*projektiplaan|tulevikuoskuste enesehindami|individuaalne eneseanaluus|ulesannete kirjeldus/.test(s))return 'project-tasks';
+    if(/projekti ?esitajaga|(?:millal|enne |parast |mis ajal|millises etapis).*(?:eesmar|isiklik.*ulesan)|eesmar.*(?:enne |parast |millal)/.test(s)&&!/moodle|esitama|esitada/.test(s))return 'project-goals';
+  }
+  if(!registration&&!/eesmar|ulesan|seminar|millal|mis ajal|tahta|kuupaev|juhend|leping|moodle/.test(s)
+    && /esimene samm|enne projektiga alustamist|enne projekti algust|kuidas .*alusta|kuidas .*valmistu|kuidas (?:saa[nmb]? )?liituda$/.test(s))return 'project-join';
   if(!/eesmar|ulesan|roll|esita|leping|tagasisid|praktikakohapool|ettevottepool|projekti juhendaj|praktikapool|kohustus|kasutaj|moodle/.test(s)){
     if(/e ?mail|e ?post|kontakt|kuhu poordu|oppejou|^projektipraktika juhendaja$|kes on (?:ulikoolipoolne )?(?:praktika)?juhendaja|praktika ?vorm|praktikalii/.test(s))return 'project-registration';
     if(/tahtaeg|tahtajad/.test(s)&&!/seminar|plaan|aruann|kokkuvot/.test(s))return 'project-date';
@@ -68,12 +80,6 @@ const sharedTasks = `<ol class="task-list">
   <li>Küsi juhendajalt või juhendajatelt tagasisidet.</li>
   <li>Osale lõpuseminaril.</li>
 </ol>`;
-const projectExtras = `<ul class="task-list">
-  <li>Osale avaseminaril ja vaheseminaril.</li>
-  <li>Sõlmi tiimiga meeskonnatöö kokkulepe.</li>
-  <li>Koosta koos tiimiga projektiplaan.</li>
-  <li>Esita projekti kokkuvõte.</li>
-</ul>`;
 const fourForms = 'Praktika majanduses (ettevõttes või organisatsioonis), osalemine uurimisrühmas, mikropraktika ja praktika välismaal';
 const courseAccess = 'Moodle’i kursusele pääsed siis, kui oled ÕISis ainele registreerunud ja õppejõud Anneli Lorenz on sidunud Moodle’i kursuse ainekavaga. Kursusega on kõige parem tutvuda <strong>semestri alguses</strong>.';
 const accessNote = `<p class="notice">${courseAccess}</p>`;
@@ -82,7 +88,7 @@ const extraSeminars = '<p>Lõpuseminarile <strong>võivad lisanduda avaseminar j
 const enterpriseInfo = `<p>Ettevõtluspraktika ülesannete ja seminaride täpset loetelu selles juhendis ei ole. Kui vajad infot enne semestri algust, küsi õppejõult.</p>` + accessNote;
 function taskOverview(form='') {
   if(form==='enterprise')return enterpriseInfo;
-  if(form==='project')return sharedTasks+'<h3>Projektipraktika lisaülesanded</h3>'+projectExtras+projectInfo;
+  if(form==='project')return projectSequence;
   const intro=form?'<p><strong>'+practiceForms[form]+'</strong></p>':'<p>Järgmised ülesanded on ühised neljale praktikavormile.</p><p>'+fourForms+'.</p>';
   return intro+sharedTasks+extraSeminars+courseInfo;
 }
@@ -106,7 +112,8 @@ function taskTopic(s, form) {
   if(/millal|mis ajaks|tahta|kuupaev|tagant ?jar|hiline|hiljem|parast .*lopp|kui kaua|kui pikk|kus toimub|puudu[dm]|ei saa osal|failivorm|allkirja|kellele|kuhu|kuidas .*vormista/.test(s)) return '';
   if(/(?:ava|vahe) ?seminar|millis\w* .*seminar|mis seminar|mitu .*seminar|(?:seminar|lopuseminar)\w* .*kohustus|kas .*lopuseminar\w* .*osal|^seminarid$/.test(s)) return 'seminar-list';
   if(/juhendaj|juhenduste|eesmar|heaks ?ki|kinnit|tagasisid|praktikakoh[a-z]* roll|vota\b/.test(s)) return '';
-  if(/projekti? ?plaan|meeskonna ?too ?kokkule|(?:projekti|projektipraktika) ?kokkuvot/.test(s) ||
+  if(/meeskonna ?too ?kokkule/.test(s))return 'project-agreement';
+  if(/projekti? ?plaan|(?:projekti|projektipraktika) ?kokkuvot/.test(s) ||
      (form==='project' && /lisandu|lisaks|lisaulesan|erisus|erineb|erinevus|erinevad/.test(s))) return 'project-extras';
   if(form==='project' && /(?:koostoo ?kokkulep|praktikaleping|\bleping)/.test(s) &&
      /kas |pean |tuleb |kohustus/.test(s) && !/kes |kuidas |kellega |kus |enne |vormi|saata/.test(s)) return 'project-agreement';
@@ -123,10 +130,10 @@ function taskTopic(s, form) {
 const taskEntries = [
   {id:'moodle-access',title:'Millal pääsen Moodle’i kursusele?',keywords:'moodle ligipääs juurdepääs registreerumine kursus ainekava semester',body:`<p>${courseAccess}</p><p>Praktikavormide ja ülesannetega saad juba praegu siin juhendis tutvuda.</p>`},
   {id:'moodle-tasks',title:'Millised ülesanded on Moodle’is?',keywords:'moodle ülesanded ülesannete loetelu praktikavormid esitamine',body:taskOverview()},
-  {id:'project-tasks',title:'Millised on projektipraktika ülesanded Moodle’is?',keywords:'projektipraktika ülesanded moodle',body:taskOverview('project')},
-  {id:'project-extras',title:'Mis lisandub projektipraktikas?',keywords:'projektiplaan meeskonnatöö kokkulepe projekti kokkuvõte avaseminar vaheseminar',body:'<p>Projektipraktikas on lisaks seitsmele ühisele tegevusele veel neli ülesannet.</p>'+projectExtras+projectInfo},
+  {id:'project-tasks',title:'Millised on projektipraktika peamised tegevused?',keywords:'projektipraktika ülesanded moodle',body:taskOverview('project')},
+  {id:'project-extras',title:'Millises järjekorras projektipraktika toimub?',keywords:'projektiplaan projekti lõppraport avaseminar vaheseminar',body:projectSequence},
   {id:'seminar-list',title:'Millistel seminaridel pean osalema?',keywords:'seminarid avaseminar vaheseminar lõpuseminar osalemine',body:seminarOverview()},
-  {id:'project-agreement',title:'Kas projektipraktikas on vaja koostöökokkulepet?',keywords:'koostöökokkulepe meeskonnatöö',body:`<p>Jah. Koostöökokkulepe kuulub ühiste ülesannete hulka. Projektipraktikas sõlmid tiimiga ka eraldi <strong>meeskonnatöö kokkuleppe</strong>.</p>`},
+  {id:'project-agreement',title:'Kas projektipraktikas on vaja koostöökokkulepet?',keywords:'koostöökokkulepe meeskonnatöö',body:`<p>Jah. Koostöökokkulepe on üks projektipraktika ülesannetest. Projektipraktikas sõlmid tiimiga ka eraldi <strong>meeskonnatöö kokkuleppe</strong>.</p>`},
   {id:'guide-feedback',title:'Kuidas anda veebijuhendi kohta tagasisidet?',keywords:'veebijuhend parandusettepanek',body:'<p>Kasuta <a href="#tagasiside">lehe lõpus olevat nuppu</a>. See avab kirja Anneli Lorenzile. Tagasiside jõuab kohale siis, kui saadad kirja oma e-posti rakenduses.</p>'}
 ].map(item=>({...item,cat:item.id==='guide-feedback'?'Veebijuhend':'Moodle’i ülesanded ja seminarid'}));
 
@@ -147,7 +154,7 @@ const data=[
  {id:'apply',cat:'Praktikakoha leidmine',title:'Kuidas valmistuda praktikakohale kandideerimiseks?',keywords:'kandideerimine kandideerida cv motivatsioonikiri intervjuu vestlus tööintervjuu kontakt kiri töökoht',body:`<p><strong>Enne kandideerimist</strong> mõtle läbi, millised ülesanded ja töökeskkond sind huvitavad ning mida tahad praktika jooksul õppida.</p><ol><li>Uuri organisatsiooni tegevust ning põhjenda enda jaoks, miks just see organisatsioon sobib.</li><li>Vaata üle oma CV ja valmistu selgitama, miks soovid seal praktikat teha.</li><li>Kirjuta organisatsioonile konkreetselt, millist võimalust otsid ja millist panust saad pakkuda.</li><li>Vestlusel täpsusta praktikaperiood, ülesanded ning juhendamise võimalus.</li></ol><p>Kasuta AI-tööriista soovi korral CV või kirja tagasiside saamiseks, kuid enda motivatsioon ja kogemus sõnasta kõigepealt ise. Need on soovitused, mitte universaalsed kandideerimisdokumendid.</p>`},
  {id:'types',cat:'Praktikaliigid',title:'Milliseid praktikavorme saan valida?',keywords:'praktikaliik liigid vorm tüübid valik võimalus erinevad tüüpi praktika variant',body:`<p>Praktikavormi valides mõtle, millises keskkonnas soovid õppida.</p><ol><li><strong>Praktika ettevõttes või organisatsioonis</strong> – erialased ülesanded päris töökeskkonnas.</li><li><strong>Ettevõtluspraktika</strong> – äriplaani elluviimine ja ettevõtte arendamise kogemus.</li><li><strong>Praktika teadusrühmas või uurimisgrupis</strong> – konkreetse uurimisülesande lahendamine.</li><li><strong>Praktika välismaal</strong> – rahvusvaheline töökogemus.</li><li><strong>Mikropraktika</strong> – lühikesed erialased tööülesanded või projektid.</li></ol><p>Mõtle, milline vorm võimaldab sul tegutseda uues olukorras ja teadlikult arendada oma erialaseid teadmisi ning tulevikuoskusi. ${skillsLink}.</p>`},
  {id:'company',cat:'Praktikaliigid',title:'Praktika ettevõttes või organisatsioonis',duration:'Enamasti 1–2 kuud',desc:'Erialased ülesanded päris töökeskkonnas.',keywords:'ettevõte organisatsioon töökeskkond iduettevõte asutus 1–2 kuud kestus',body:`<p>Praktika toimub töökeskkonnas avalikus, era- või kolmandas sektoris ja kestab enamasti 1–2 kuud.</p><p>Vali ülesanded, mis pakuvad väljakutset, annavad võimaluse teha midagi uut ja toetavad sinu arengut. Praktikakohta saab otsida ${a(links.practice,'Praktikaveebist')}, organisatsioonide kodulehtedelt või pöördudes otse huvipakkuva organisatsiooni poole.</p>`},
- {id:'project',cat:'Eraldi õppeaine',title:'Projektipraktika',duration:'Enamasti üks semester',desc:'Lahenda päris probleem interdistsiplinaarses meeskonnas.',keywords:'projekt projektipraktika futulab meeskond projektidee projektideede jaanuar august tähtpäev tähtajad',body:projectAdmission+projectStudy+`<p>${projectIdeaDates}</p>`},
+ {id:'project',cat:'Eraldi õppeaine',title:'Projektipraktika',duration:'Enamasti üks semester',desc:'Lahenda päris probleem interdistsiplinaarses meeskonnas.',keywords:'projekt projektipraktika futulab meeskond projektiga liitumine',body:'<p>'+projectChoice+'</p>'+projectAdmission+projectStudy},
  {id:'enterprise',cat:'Praktikaliigid',title:'Ettevõtluspraktika',duration:'Äriplaani elluviimine',desc:'Õpi ettevõtet arendades ning reaalseid äriotsuseid tehes.',keywords:'ettevõtluspraktika äriplaan ettevõtlus asutamine müük turuuring ettevõtlusvorm vabatahtlik',body:`<p>Ettevõtluspraktikas saad ellu viia õppeainetes koostatud äriplaani. Praktikat soovitatakse pärast ettevõtlusainete, näiteks „Ettevõtluse alused ja äriplaan“ või „Praktiline väikeettevõtlus“ läbimist.</p><p>Praktika hõlmab ettevõtte asutamise ja arendamise etappe, tegelikke otsustusprotsesse, turu-uuringuid, meeskonnatööd ja suhtlemist institutsioonidega. Tutvud peamiste ettevõtlusvormide ja nende registreerimisega Eestis.</p><p>Viid läbi ühe reaalse müügiprotsessi või teed ühe ettevõtte tegevusalale iseloomuliku projektipõhise ülesande. <strong>Ettevõtte asutamine on soovituslik ja vabatahtlik.</strong></p>`},
  {id:'research',cat:'Praktikaliigid',title:'Praktika teadusrühmas või uurimisgrupis',duration:'1–2 kuud',desc:'Saa praktiline uurimistöö kogemus.',keywords:'teadusrühm uurimisgrupp teadus uurimistöö uurimisoskused',body:`<p>Lahendad teadusrühma uurimistööga seotud konkreetse ülesande. Saad praktilise uurimistöö kogemuse ja arendad uurimisoskusi. Praktika kestab 1–2 kuud.</p>`},
  {id:'abroad',cat:'Praktikaliigid',title:'Praktika välismaal',duration:'Rahvusvaheline töökeskkond',desc:'Rakenda erialaseid teadmisi rahvusvahelises keskkonnas.',keywords:'välismaal välispraktika erasmus rahvusvaheline välisriik',body:`<p>Välispraktika võimaldab rakendada oma teadmisi ja oskusi rahvusvahelises töökeskkonnas. Praktika toimub enamasti Erasmuse programmi kaudu, kuid praktikakoha võid ka ise leida.</p><p>Konkreetse võimaluse ja rahastuse tingimused täpsusta ametlikes Erasmuse ja praktikaaine kanalites.</p>`},
@@ -268,14 +275,15 @@ const courseLead=document.querySelector('#course-lead');
 const initialLead=courseLead.textContent;
 const initialPrompt=courseSearch.placeholder;
 const baseNav=[...document.querySelectorAll('#navigation a[href^="#"]')].map(link=>[link,link.getAttribute('href'),link.textContent]);
-const projectNav=[['#project-enrol','Registreerumine'],['#project-plan','Tegevusplaan'],['#project-questions','KKK'],['#project-enrol','Kontakt']];
+const projectNav=[['#project-choice-step','Registreerumine'],['#project-plan','Tegevusplaan'],['#project-questions','KKK'],['#project-enrol','Kontakt']];
 document.querySelector('#project-start').innerHTML=projectStart;
-document.querySelector('#project-enrol-info').innerHTML=projectEnrol;
-document.querySelector('#project-team').innerHTML=projectGoals;
+document.querySelector('#project-enrol-info').innerHTML=coordinator;
+document.querySelector('#project-choice').innerHTML=projectChoice+' '+projectEnrol+'.';
+document.querySelector('#project-beginning').textContent=projectBeginning;
+document.querySelector('#project-later').textContent=projectLater;
+document.querySelector('#project-guidance').textContent=projectGuidance;
 for(const [id,title,html] of [
-  ['tasks','Millised ülesanded pean projektipraktikas tegema?',taskOverview('project')],
-  ['idea','Mis ajaks saab oma projektiidee esitada?', '<p>'+projectIdeaDates+'</p>'],
-  ['content','Kuidas projektipraktika toimub?',projectStudy],
+  ['content','Mis on projektipraktika?',projectStudy],
   ['load',byId('project-load').title,byId('project-load').body],
   ['access',byId('project-access').title,byId('project-access').body]
 ]){
@@ -287,12 +295,6 @@ for(const [id,title,html] of [
   item.append(head,answer);
   projectFaq.append(item);
 }
-document.querySelector('#open-tasks').addEventListener('click',()=>{
-  const tasks=document.querySelector('#project-faq-tasks');
-  tasks.open=true;
-  tasks.querySelector('summary').focus({preventScroll:true});
-  tasks.scrollIntoView({block:'start'});
-});
 function setSubject(course,keepQuery=false){
   const project=course==='project';
   const query=keepQuery?courseSearch.value:'';
@@ -308,7 +310,7 @@ function setSubject(course,keepQuery=false){
   courseLead.textContent=project?'Leia infot projektiga liitumise, ainele registreerumise ja meeskonnatöö kohta.':initialLead;
   courseSearch.placeholder=project?'Kuidas projektipraktikale registreeruda?':initialPrompt;
   document.querySelector('#footer-course').textContent=project?'Projektipraktika · SVMJ.02.014':'Praktika majanduses · MJRI.02.074';
-  document.querySelector('#footer-note').textContent=project?'Projektipraktikale registreerumine toimub aine õppejõu kaudu.':'Aine „Praktika majanduses“ ametliku info ja registreerumistähtajad leiad ÕISist.';
+  document.querySelector('#footer-note').textContent=project?'Tartu Ülikooli majandusteaduskond':'Aine „Praktika majanduses“ ametliku info ja registreerumistähtajad leiad ÕISist.';
   for(const [i,[link,href,label]] of baseNav.entries()){
     const [target,text]=project?projectNav[i]:[href,label];
     link.setAttribute('href',target);link.textContent=text;
